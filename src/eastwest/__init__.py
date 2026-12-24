@@ -65,7 +65,7 @@ def audit_text(text: str, source: str = "policy.txt") -> Report:
                                  f"ports={','.join(ports)} src={src} dst={dst}"))
         if src and dst and (_prefix(src) < 16 or _prefix(dst) < 16):
             findings.append(make(RULE_BY_ID, source, idx, "EW003",
-                                 f"src={src}/{_prefix(src)} dst={dst}/{_prefix(dst)}"))
+                                 f"src={src} dst={dst}"))
     if scanned and not has_default_deny:
         findings.append(make(RULE_BY_ID, source, 1, "EW004", "no default deny rule found"))
     return build_report(findings, scanned=scanned)

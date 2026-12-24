@@ -6,20 +6,30 @@
 
 ```bash
 cd eastwest
-python -m pip install -e .
+python -m pip install "eastwest @ git+https://github.com/xuange-hu/eastwest@v1"
 python -m eastwest --policy config/policy.txt
 python -m eastwest --policy config/policy.txt --format json
 python -m eastwest --policy config/policy.txt --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 eastwest report
   scanned   : 3
-  findings  : 2
-  [critical  ] EW001 policy.txt:2 any-to-any allow
+  findings  : 6
+  [critical] EW001 policy.txt:3 any-to-any allow
              evidence: allow 0.0.0.0/0 -> 0.0.0.0/0 :any
+  [high    ] EW004 policy.txt:1 no default deny
+             evidence: no default deny rule found
+  [high    ] EW002 policy.txt:3 management port exposed
+             evidence: ports=any src=0.0.0.0/0 dst=0.0.0.0/0
+  [medium  ] EW003 policy.txt:2 wide CIDR crossing zones
+             evidence: src=10.0.0.0/8 dst=10.2.0.0/16
+  [medium  ] EW003 policy.txt:3 wide CIDR crossing zones
+             evidence: src=0.0.0.0/0 dst=0.0.0.0/0
+  [medium  ] EW003 policy.txt:4 wide CIDR crossing zones
+             evidence: src=172.16.0.0/12 dst=10.0.0.0/8
 ```
 
 ## 规则表

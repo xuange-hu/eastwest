@@ -54,3 +54,10 @@ def test_passes_gate_thresholds():
     assert m.passes(r, "none") is True
     if r.findings:
         assert m.passes(r, r.findings[0].severity) is False
+
+def test_evidence_never_doubles_prefix_len():
+    r = m.audit_text("allow 10.0.0.0/8 -> 10.2.0.0/16 :443\n")
+    for f in r.findings:
+        if f.rule == "EW003":
+            assert "/8/8" not in f.evidence and "/16/16" not in f.evidence
+            assert f.evidence == "src=10.0.0.0/8 dst=10.2.0.0/16"
