@@ -1,5 +1,8 @@
 # eastwest
 
+
+[![ci](https://github.com/xuange-hu/eastwest/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/eastwest/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/eastwest/releases/tag/v1)
+
 **一条 `allow 0.0.0.0/0 -> 0.0.0.0/0` 就足以让自动化入侵在分钟级横穿内网。eastwest 把分段策略里过宽的东西向放行逐行钉出来。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
