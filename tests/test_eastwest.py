@@ -61,3 +61,8 @@ def test_evidence_never_doubles_prefix_len():
         if f.rule == "EW003":
             assert "/8/8" not in f.evidence and "/16/16" not in f.evidence
             assert f.evidence == "src=10.0.0.0/8 dst=10.2.0.0/16"
+
+def test_missing_input_exits_two(tmp_path):
+    import importlib
+    cli = importlib.import_module("eastwest.__main__")
+    assert cli.main(['--policy', str(tmp_path / "missing-input")]) == 2
